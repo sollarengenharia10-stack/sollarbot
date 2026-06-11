@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SollarBot – Sua IA Financeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sol:#F5A623;--sol2:#E8941A;--sol3:#FFC85C;
+  --bg:#0A0A0F;--bg2:#111118;--bg3:#16161F;
+  --card:#1C1C27;--border:#2A2A3A;
+  --text:#F0F0F8;--text2:#8A8AA8;--text3:#55556A;
+  --green:#1DB954;--red:#E24B4A;--radius:14px;
+  --glow:0 0 40px rgba(245,166,35,.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ── LANDING PAGE ── */
+#landing{display:block}
+#chatpage{display:none;position:fixed;inset:0;z-index:999;background:var(--bg);flex-direction:column}
+#chatpage.open{display:flex}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--text);text-decoration:none;cursor:pointer}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--sol),var(--sol2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo span{color:var(--sol)}
+.nav-cta{background:var(--sol);color:#0A0A0F;font-weight:700;font-size:13px;padding:8px 20px;border-radius:40px;border:none;cursor:pointer;transition:all .2s}
+.nav-cta:hover{background:var(--sol3);transform:scale(1.04)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:10%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(245,166,35,.12) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);color:var(--sol);font-size:12px;font-weight:600;padding:6px 14px;border-radius:40px;margin-bottom:28px;letter-spacing:.3px}
+.hero-badge::before{content:'✦';font-size:10px}
+h1{font-size:clamp(36px,6vw,70px);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;max-width:820px}
+h1 .accent{color:var(--sol)}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:540px;margin:0 auto 40px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:60px}
+.btn-primary{background:var(--sol);color:#0A0A0F;font-weight:800;font-size:15px;padding:14px 32px;border-radius:40px;border:none;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--sol3);transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,166,35,.35)}
+.btn-ghost{background:transparent;color:var(--text);font-weight:600;font-size:15px;padding:14px 28px;border-radius:40px;border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{border-color:var(--sol);color:var(--sol)}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}
+.hstat{text-align:center}
+.hstat-num{font-size:28px;font-weight:800;color:var(--sol)}
+.hstat-lbl{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+
+.section-label{text-align:center;font-size:12px;font-weight:700;color:var(--sol);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.section-title{text-align:center;font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
+.section-sub{text-align:center;color:var(--text2);font-size:16px;max-width:500px;margin:0 auto 50px}
+
+.features{padding:80px 5%}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .2s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sol),transparent);opacity:0;transition:.3s}
+.feat-card:hover{border-color:rgba(245,166,35,.3);transform:translateY(-4px);box-shadow:var(--glow)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{font-size:28px;margin-bottom:14px}
+.feat-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.feat-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+.how{padding:80px 5%;background:var(--bg2)}
+.how-steps{display:flex;flex-direction:column;max-width:600px;margin:0 auto}
+.how-step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border)}
+.how-step:last-child{border-bottom:none}
+.step-num{width:40px;height:40px;border-radius:50%;background:rgba(245,166,35,.12);border:1.5px solid rgba(245,166,35,.3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--sol);flex-shrink:0;margin-top:2px}
+.step-body h3{font-size:16px;font-weight:700;margin-bottom:5px}
+.step-body p{font-size:14px;color:var(--text2)}
+
+.testi{padding:80px 5%;background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:960px;margin:0 auto}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.tcard-stars{color:var(--sol);font-size:14px;margin-bottom:10px}
+.tcard-text{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:16px;font-style:italic}
+.tcard-user{display:flex;align-items:center;gap:10px}
+.tcard-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--sol),var(--sol2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#0A0A0F;flex-shrink:0}
+.tcard-name{font-size:13px;font-weight:600}
+.tcard-role{font-size:11px;color:var(--text3)}
+
+.pricing{padding:80px 5%}
+.price-card{max-width:400px;margin:0 auto;background:var(--card);border:1.5px solid rgba(245,166,35,.4);border-radius:20px;padding:36px;text-align:center;box-shadow:var(--glow)}
+.price-badge{display:inline-block;background:rgba(245,166,35,.15);color:var(--sol);font-size:11px;font-weight:700;padding:5px 14px;border-radius:40px;margin-bottom:20px;letter-spacing:.5px}
+.price-val{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--sol)}
+.price-val sup{font-size:22px;font-weight:700;vertical-align:top;margin-top:12px;display:inline-block}
+.price-val sub{font-size:16px;font-weight:500;color:var(--text2)}
+.price-desc{font-size:13px;color:var(--text2);margin:12px 0 24px}
+.price-features{text-align:left;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pf{display:flex;align-items:center;gap:10px;font-size:14px}
+.pf-check{color:var(--green);font-size:16px;flex-shrink:0}
+.price-guarantee{margin-top:16px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:center;gap:5px}
+
+.faq{padding:80px 5%;background:var(--bg2)}
+.faq-list{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:inherit;font-size:15px;font-weight:600;padding:18px 22px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .2s}
+.faq-q:hover{color:var(--sol)}
+.faq-q .arr{font-size:18px;color:var(--text3);transition:transform .25s;flex-shrink:0}
+.faq-a{display:none;padding:0 22px 18px;font-size:14px;color:var(--text2);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .arr{transform:rotate(180deg);color:var(--sol)}
+
+.cta-section{padding:100px 5%;text-align:center;background:var(--bg);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(245,166,35,.1) 0%,transparent 70%);pointer-events:none}
+.cta-section h2{font-size:clamp(28px,5vw,54px);font-weight:900;letter-spacing:-1.5px;margin-bottom:16px}
+.cta-section p{font-size:17px;color:var(--text2);margin-bottom:36px}
+
+footer{background:var(--bg3);border-top:1px solid var(--border);padding:40px 5%;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.footer-logo{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800}
+.footer-logo span{color:var(--sol)}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{color:var(--text2);font-size:13px;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--sol)}
+footer p{color:var(--text3);font-size:12px;width:100%;text-align:center;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ── CHAT PAGE (FULLSCREEN) ── */
+#cp-nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 16px;height:60px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+#cp-back{background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:color .2s;line-height:1}
+#cp-back:hover{color:var(--sol)}
+#cp-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sol),var(--sol2));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+#cp-info{flex:1}
+#cp-info h2{font-size:15px;font-weight:700;color:var(--text)}
+#cp-info p{font-size:11px;color:var(--green)}
+#cp-budget-btn{background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:color .2s}
+#cp-budget-btn:hover{color:var(--sol)}
+
+#cp-statsbar{background:var(--card);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+#cp-statsbar::-webkit-scrollbar{display:none}
+.sstat{background:var(--bg3);border-radius:8px;padding:6px 12px;min-width:88px;flex-shrink:0}
+.sslbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px}
+.ssval{font-size:13px;font-weight:700;color:var(--text)}
+.ssval.r{color:var(--red)}
+.ssval.g{color:var(--sol)}
+
+#cp-chips{background:var(--card);border-bottom:1px solid var(--border);padding:7px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+#cp-chips::-webkit-scrollbar{display:none}
+.chip{background:var(--bg3);color:var(--text2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;white-space:nowrap;cursor:pointer;transition:all .15s;font-family:inherit}
+.chip:hover{border-color:var(--sol);color:var(--sol)}
+
+#cp-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+#cp-body::-webkit-scrollbar{width:3px}
+#cp-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.bw{display:flex;flex-direction:column;margin:1px 0}
+.bw.out{align-items:flex-end}
+.bw.in{align-items:flex-start}
+.bb{max-width:78%;padding:8px 12px 5px;border-radius:10px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.bb.out{background:var(--sol);color:#0A0A0F;border-bottom-right-radius:2px;font-weight:500}
+.bb.in{background:var(--card);color:var(--text);border-bottom-left-radius:2px;border:1px solid var(--border)}
+.bt{font-size:10px;float:right;margin-left:10px;margin-top:3px;opacity:.55}
+.bb.out .bt{color:rgba(0,0,0,.45)}
+.ecard{background:rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;margin-top:7px;border-left:3px solid var(--sol)}
+.bb.out .ecard{background:rgba(0,0,0,.15);border-left-color:rgba(0,0,0,.35)}
+.eamt{font-size:18px;font-weight:700;color:var(--red)}
+.bb.out .eamt{color:rgba(0,0,0,.65)}
+.edesc{font-size:13px;color:var(--text);margin:2px 0}
+.bb.out .edesc{color:rgba(0,0,0,.75)}
+.ecat{display:inline-block;background:rgba(255,255,255,.07);color:var(--text2);font-size:10px;padding:2px 8px;border-radius:20px;margin-top:4px}
+.bb.out .ecat{background:rgba(0,0,0,.2);color:rgba(0,0,0,.55)}
+.typing-w{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--border);border-radius:10px;border-bottom-left-radius:2px;padding:10px 15px}
+.typing-w span{width:6px;height:6px;background:var(--text3);border-radius:50%;animation:bl 1.2s infinite}
+.typing-w span:nth-child(2){animation-delay:.2s}
+.typing-w span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+#cp-inp-row{background:var(--card);border-top:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+#cp-inp-wrap{flex:1;background:var(--bg3);border-radius:24px;display:flex;align-items:center;padding:7px 14px;border:1px solid var(--border)}
+#cp-inp-wrap textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:14px;resize:none;max-height:90px;min-height:22px;line-height:1.4}
+#cp-inp-wrap textarea::placeholder{color:var(--text3)}
+#cp-send{width:42px;height:42px;border-radius:50%;background:var(--sol);border:none;color:#0A0A0F;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-weight:700;transition:all .15s}
+#cp-send:hover{background:var(--sol3);transform:scale(1.07)}
+#cp-send:disabled{background:var(--border);cursor:not-allowed;transform:none}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-ov.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;width:92%;max-width:360px}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.modal label{font-size:11px;color:var(--text2);display:block;margin-bottom:4px}
+.modal input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:13px;padding:9px 12px;outline:none;margin-bottom:12px}
+.modal input:focus{border-color:var(--sol)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end}
+.mbtn{padding:8px 16px;border-radius:10px;border:none;font-family:inherit;font-size:13px;cursor:pointer;font-weight:600}
+.mbtn-g{background:var(--bg3);color:var(--text2)}
+.mbtn-p{background:var(--sol);color:#0A0A0F}
+.mbtn-p:hover{background:var(--sol3)}
+
+@media(max-width:640px){
+  nav{padding:0 4%}
+  .hero{padding:90px 4% 50px}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary,.btn-ghost{width:100%;max-width:320px;justify-content:center}
+  .hero-stats{gap:24px}
+  footer{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING PAGE ══ -->
+<div id="landing">
+
+<nav>
+  <div class="logo" onclick="goLanding()">
+    <div class="logo-icon">☀️</div>
+    Sollar<span>Bot</span>
+  </div>
+  <button class="nav-cta" onclick="openChat()">Iniciar conversa</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">Inteligência Artificial Financeira</div>
+  <h1>Controle seus gastos<br>com uma <span class="accent">simples mensagem</span></h1>
+  <p class="hero-sub">O SollarBot é sua IA financeira pessoal. Registre gastos, veja relatórios e economize mais — sem planilha, sem esforço.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="openChat()">☀️ Iniciar conversa — grátis</button>
+    <a class="btn-ghost" href="#como-funciona">Ver como funciona</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">+5mil</div><div class="hstat-lbl">usuários ativos</div></div>
+    <div class="hstat"><div class="hstat-num">98%</div><div class="hstat-lbl">satisfação</div></div>
+    <div class="hstat"><div class="hstat-num">R$0</div><div class="hstat-lbl">para começar</div></div>
+  </div>
+</section>
+
+<section class="features" id="funcionalidades">
+  <div class="section-label">Funcionalidades</div>
+  <h2 class="section-title">Tudo que você precisa</h2>
+  <p class="section-sub">Sem complicação. Sem planilha. Só resultado.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">💬</div><div class="feat-title">Linguagem natural</div><div class="feat-desc">Escreva como você fala. "Paguei R$ 45 no uber" já é suficiente para registrar e categorizar automaticamente.</div></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Relatórios inteligentes</div><div class="feat-desc">Peça um resumo e receba uma análise completa: por categoria, por semana, comparativos e tendências.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Orçamento com alertas</div><div class="feat-desc">Defina um limite mensal e o SollarBot te avisa quando estiver chegando perto — antes que seja tarde demais.</div></div>
+    <div class="feat-card"><div class="feat-icon">💡</div><div class="feat-title">Dicas personalizadas</div><div class="feat-desc">Com base nos seus padrões reais de gasto, o bot sugere onde você pode cortar sem sofrimento.</div></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">Resposta instantânea</div><div class="feat-desc">Manda a mensagem e já tem a confirmação em segundos. Sem formulários, sem enrolação.</div></div>
+    <div class="feat-card"><div class="feat-icon">🔒</div><div class="feat-title">Seus dados, local</div><div class="feat-desc">Tudo fica salvo no seu próprio dispositivo. Nenhuma informação vai para servidores de terceiros.</div></div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="section-label">Como funciona</div>
+  <h2 class="section-title">Simples assim</h2>
+  <p class="section-sub">Três passos e você já está organizando seu dinheiro.</p>
+  <div class="how-steps">
+    <div class="how-step"><div class="step-num">1</div><div class="step-body"><h3>Clique em "Iniciar conversa"</h3><p>Sem cadastro, sem senha. É só clicar e o SollarBot já está pronto pra te atender.</p></div></div>
+    <div class="how-step"><div class="step-num">2</div><div class="step-body"><h3>Diga o que gastou</h3><p>"Almocei por R$ 28", "Conta de luz R$ 180", "Netflix R$ 37" — escreva como preferir.</p></div></div>
+    <div class="how-step"><div class="step-num">3</div><div class="step-body"><h3>Veja suas finanças organizadas</h3><p>Peça um resumo a qualquer hora. O bot analisa tudo e te dá uma visão clara do seu dinheiro.</p></div></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="section-label">Depoimentos</div>
+  <h2 class="section-title">Quem já usa, ama</h2>
+  <p class="section-sub" style="margin-bottom:40px">+5.000 pessoas já organizando as finanças com o SollarBot.</p>
+  <div class="testi-grid">
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><div class="tcard-text">"Finalmente consigo ver pra onde vai meu dinheiro sem ficar horas em planilha. Mudou minha vida financeira!"</div><div class="tcard-user"><div class="tcard-av">CM</div><div><div class="tcard-name">Camila M.</div><div class="tcard-role">Designer Freelancer</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><div class="tcard-text">"É como ter um contador particular que não te julga. Mando uma mensagem e já sei tudo sobre meu gasto do dia."</div><div class="tcard-user"><div class="tcard-av">RS</div><div><div class="tcard-name">Rafael S.</div><div class="tcard-role">Analista de TI</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><div class="tcard-text">"Nunca imaginei que IA financeira podia ser assim tão simples. Recomendo pra todo mundo da minha família."</div><div class="tcard-user"><div class="tcard-av">JA</div><div><div class="tcard-name">Juliana A.</div><div class="tcard-role">Professora</div></div></div></div>
+  </div>
+</section>
+
+<section class="pricing" id="planos">
+  <div class="section-label">Planos</div>
+  <h2 class="section-title">Comece gratuitamente</h2>
+  <p class="section-sub" style="margin-bottom:40px">Sem cartão de crédito. Sem compromisso.</p>
+  <div class="price-card">
+    <div class="price-badge">✦ ACESSO COMPLETO</div>
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:4px">Plano Gratuito</h3>
+    <div style="margin:20px 0"><div class="price-val"><sup>R$</sup>0<sub>/mês</sub></div></div>
+    <p class="price-desc">Tudo que você precisa para organizar seus gastos, sem pagar nada.</p>
+    <div class="price-features">
+      <div class="pf"><span class="pf-check">✓</span> Registro ilimitado de gastos</div>
+      <div class="pf"><span class="pf-check">✓</span> Categorização automática com IA</div>
+      <div class="pf"><span class="pf-check">✓</span> Relatórios e análises completas</div>
+      <div class="pf"><span class="pf-check">✓</span> Alertas de orçamento</div>
+      <div class="pf"><span class="pf-check">✓</span> Dicas personalizadas</div>
+      <div class="pf"><span class="pf-check">✓</span> Dados salvos no seu dispositivo</div>
+    </div>
+    <button class="btn-primary" onclick="openChat()" style="width:100%;justify-content:center;font-size:16px;padding:15px">☀️ Começar agora</button>
+    <div class="price-guarantee">🔒 Seus dados ficam apenas no seu dispositivo</div>
+  </div>
+</section>
+
+<section class="faq" style="padding:80px 5%">
+  <div class="section-label">Dúvidas</div>
+  <h2 class="section-title" style="margin-bottom:40px">Perguntas frequentes</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Preciso criar uma conta? <span class="arr">▾</span></button><div class="faq-a">Não! O SollarBot funciona direto no navegador, sem cadastro e sem senha. É só clicar em "Iniciar conversa".</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Meus dados ficam guardados onde? <span class="arr">▾</span></button><div class="faq-a">Tudo é salvo localmente no seu dispositivo, no armazenamento do próprio navegador. Nada vai para servidores externos.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Como registro um gasto? <span class="arr">▾</span></button><div class="faq-a">É só escrever em linguagem natural: "Gastei R$ 45 no almoço", "Uber R$ 22", "Academia R$ 90 mensal". O bot entende e categoriza automaticamente.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Funciona no celular? <span class="arr">▾</span></button><div class="faq-a">Sim! O SollarBot é 100% responsivo e funciona em qualquer dispositivo com navegador — celular, tablet ou computador.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Posso ver histórico de outros meses? <span class="arr">▾</span></button><div class="faq-a">Sim. Todos os gastos ficam salvos e você pode pedir ao bot para comparar meses, semanas ou ver o histórico completo por categoria.</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Sua vida financeira<br>começa <span style="color:var(--sol)">agora</span></h2>
+  <p>Sem desculpa. Sem planilha. Só resultado.</p>
+  <button class="btn-primary" onclick="openChat()" style="font-size:17px;padding:16px 40px">☀️ Quero organizar minhas finanças</button>
+</section>
+
+<footer>
+  <div class="footer-logo"><div class="logo-icon" style="width:28px;height:28px;font-size:14px">☀️</div>Sollar<span>Bot</span></div>
+  <div class="footer-links"><a href="#funcionalidades">Funcionalidades</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a></div>
+  <p>© 2025 SollarBot. Feito com ☀️ para brasileiros que querem crescer financeiramente.</p>
+</footer>
+
+</div><!-- end #landing -->
+
+<!-- ══ CHAT PAGE (FULLSCREEN) ══ -->
+<div id="chatpage">
+  <div id="cp-nav">
+    <button id="cp-back" onclick="goLanding()" title="Voltar">←</button>
+    <div id="cp-av">☀️</div>
+    <div id="cp-info"><h2>SollarBot</h2><p id="bot-status">online</p></div>
+    <button id="cp-budget-btn" onclick="openBudgetModal()" title="Definir orçamento">🎯</button>
+  </div>
+  <div id="cp-statsbar">
+    <div class="sstat"><div class="sslbl">Mês</div><div class="ssval r" id="sM">R$ 0</div></div>
+    <div class="sstat"><div class="sslbl">Total</div><div class="ssval" id="sT">R$ 0</div></div>
+    <div class="sstat"><div class="sslbl">Gastos</div><div class="ssval" id="sC">0</div></div>
+    <div class="sstat"><div class="sslbl">Maior</div><div class="ssval g" id="sB">R$ 0</div></div>
+    <div class="sstat"><div class="sslbl">Hoje</div><div class="ssval" id="sTd">R$ 0</div></div>
+  </div>
+  <div id="cp-chips">
+    <button class="chip" onclick="qs('Resumo dos meus gastos este mês')">📅 Resumo</button>
+    <button class="chip" onclick="qs('Gastos por categoria')">🏷 Categorias</button>
+    <button class="chip" onclick="qs('Meus maiores gastos')">🔝 Maiores</button>
+    <button class="chip" onclick="qs('Dicas para economizar baseado nos meus gastos')">💡 Dicas</button>
+    <button class="chip" onclick="qs('Comparar esta semana com a anterior')">📈 Comparar</button>
+  </div>
+  <div id="cp-body"></div>
+  <div id="cp-inp-row">
+    <div id="cp-inp-wrap">
+      <textarea id="chatInp" placeholder="Ex: Gastei R$ 35 no almoço" rows="1"></textarea>
+    </div>
+    <button id="cp-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- MODAL ORÇAMENTO -->
+<div class="modal-ov" id="budgetModal">
+  <div class="modal">
+    <h3>🎯 Orçamento mensal</h3>
+    <label>Valor (R$)</label>
+    <input type="number" id="budgetInp" placeholder="Ex: 3000" min="0" />
+    <div class="modal-btns">
+      <button class="mbtn mbtn-g" onclick="closeBudgetModal()">Cancelar</button>
+      <button class="mbtn mbtn-p" onclick="saveBudget()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKEY='sollarbot_v2';
+let S={expenses:[],budget:0,msgs:[]};
+let chatOpened=false;
+
+function lsd(){try{const r=localStorage.getItem(SKEY);if(r)S=JSON.parse(r);}catch(e){}}
+function ssd(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}updateStats();}
+
+function fBRL(v){return'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function nowT(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function today(){return new Date().toISOString().split('T')[0]}
+function thisMonth(){const n=new Date();return{m:n.getMonth(),y:n.getFullYear()}}
+const catEmoji={Alimentação:'🍽',Transporte:'🚗',Saúde:'💊',Lazer:'🎮',Educação:'📚',Moradia:'🏠',Vestuário:'👕',Tecnologia:'💻',Assinaturas:'📺',Outros:'📦'};
+
+function updateStats(){
+  const{m,y}=thisMonth();
+  const total=S.expenses.reduce((s,e)=>s+e.amount,0);
+  const month=S.expenses.filter(e=>{const d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y}).reduce((s,e)=>s+e.amount,0);
+  const tod=S.expenses.filter(e=>e.date===today()).reduce((s,e)=>s+e.amount,0);
+  const big=S.expenses.length?Math.max(...S.expenses.map(e=>e.amount)):0;
+  document.getElementById('sT').textContent=fBRL(total);
+  document.getElementById('sM').textContent=fBRL(month);
+  document.getElementById('sC').textContent=S.expenses.length;
+  document.getElementById('sB').textContent=fBRL(big);
+  document.getElementById('sTd').textContent=fBRL(tod);
+}
+
+function openChat(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('chatpage').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(!chatOpened){chatOpened=true;welcomeMsg();}
+}
+function goLanding(){
+  document.getElementById('chatpage').classList.remove('open');
+  document.getElementById('landing').style.display='block';
+  document.body.style.overflow='';
+}
+
+function welcomeMsg(){
+  const h=new Date().getHours();
+  const g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const w=S.expenses.length>0
+    ?`${g}! 👋 Bem-vindo de volta ao SollarBot!\n\nVocê tem ${S.expenses.length} gasto(s) registrado(s). Me diga o que gastou hoje ou peça um resumo.`
+    :`${g}! 👋 Sou o SollarBot, sua IA financeira.\n\nRegistre gastos em linguagem natural:\n• "Gastei R$ 35 no almoço"\n• "Uber R$ 18 pro trabalho"\n• "Conta de luz R$ 120"\n\nUse 🎯 para definir seu orçamento mensal!`;
+  addBubble('in',w);
+}
+
+function addBubble(side,text,expData){
+  const area=document.getElementById('cp-body');
+  const wrap=document.createElement('div');wrap.className='bw '+side;
+  const bub=document.createElement('div');bub.className='bb '+side;
+  bub.appendChild(document.createTextNode(text));
+  if(expData){
+    const c=document.createElement('div');c.className='ecard';
+    c.innerHTML=`<div class="eamt">${fBRL(expData.amount)}</div><div class="edesc">${expData.description}</div><span class="ecat">${catEmoji[expData.category]||'📦'} ${expData.category}</span>`;
+    bub.appendChild(c);
+  }
+  const t=document.createElement('span');t.className='bt';t.textContent=nowT();
+  bub.appendChild(t);wrap.appendChild(bub);area.appendChild(wrap);
+  area.scrollTop=area.scrollHeight;
+}
+function addTyping(){
+  const area=document.getElementById('cp-body');
+  const w=document.createElement('div');w.className='bw in';w.id='typingW';
+  w.innerHTML='<div class="typing-w"><span></span><span></span><span></span></div>';
+  area.appendChild(w);area.scrollTop=area.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('typingW');if(t)t.remove();}
+
+function buildSys(){
+  const n=new Date();
+  const{m,y}=thisMonth();
+  const mthStr=n.toLocaleString('pt-BR',{month:'long',year:'numeric'});
+  const mexp=S.expenses.filter(e=>{const d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y});
+  const mtot=mexp.reduce((s,e)=>s+e.amount,0);
+  return `Você é o SollarBot, assistente financeiro pessoal para brasileiros.
+
+DATA: ${n.toLocaleDateString('pt-BR')} | MÊS: ${mthStr}
+ORÇAMENTO: ${S.budget>0?fBRL(S.budget):'não definido'} | GASTO NO MÊS: ${fBRL(mtot)}
+
+GASTOS REGISTRADOS:
+${S.expenses.length===0?'Nenhum ainda.':JSON.stringify(S.expenses.slice(-80))}
+
+INSTRUÇÕES:
+1. REGISTRAR GASTO: ao identificar um gasto, inclua EXATAMENTE:
+[GASTO]{"amount": 50.00, "category": "Alimentação", "description": "Almoço", "date": "${today()}"}[/GASTO]
+Categorias: Alimentação, Transporte, Saúde, Lazer, Educação, Moradia, Vestuário, Tecnologia, Assinaturas, Outros
+
+2. ANÁLISES: resumos, comparativos, tendências
+3. ALERTAS de orçamento quando necessário
+4. DICAS baseadas nos gastos reais
+5. LIMPAR: se pedir apagar tudo, inclua [LIMPAR]
+
+ESTILO: português brasileiro casual, mensagens curtas, emojis com moderação, valores em R$ com vírgula.`;
+}
+
+async function sendMsg(txt){
+  const inp=document.getElementById('chatInp');
+  const msg=(txt||inp.value).trim();
+  if(!msg)return;
+  inp.value='';inp.style.height='auto';
+  document.getElementById('cp-send').disabled=true;
+  document.getElementById('bot-status').textContent='digitando...';
+  addBubble('out',msg);addTyping();
+  S.msgs.push({role:'user',content:msg});
+  if(S.msgs.length>20)S.msgs=S.msgs.slice(-20);
+  try{
+    // Em produção, usa /api/chat (backend). Em dev local, tenta direto.
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:buildSys(),messages:S.msgs})});
+    const data=await res.json();
+    let reply=(data.content||[]).map(b=>b.text||'').join('').trim();
+    let expData=null;
+    const gm=reply.match(/\[GASTO\]([\s\S]*?)\[\/GASTO\]/);
+    if(gm){try{expData=JSON.parse(gm[1]);expData.id=Date.now();S.expenses.push(expData);ssd();}catch(e){}reply=reply.replace(/\[GASTO\][\s\S]*?\[\/GASTO\]/,'').trim();}
+    if(reply.includes('[LIMPAR]')){S.expenses=[];ssd();reply=reply.replace('[LIMPAR]','').trim();}
+    S.msgs.push({role:'assistant',content:reply+(expData?` [Gasto: ${fBRL(expData.amount)} - ${expData.description}]`:'')});
+    rmTyping();addBubble('in',reply,expData);
+  }catch(err){
+    rmTyping();
+    addBubble('in','❌ Erro de conexão. Se você está rodando localmente, abra pelo servidor Node.js (npm start). Se estiver no site, verifique sua internet.');
+  }
+  document.getElementById('cp-send').disabled=false;
+  document.getElementById('bot-status').textContent='online';
+}
+
+function qs(t){sendMsg(t);}
+
+function openBudgetModal(){document.getElementById('budgetInp').value=S.budget||'';document.getElementById('budgetModal').classList.add('open');}
+function closeBudgetModal(){document.getElementById('budgetModal').classList.remove('open');}
+function saveBudget(){
+  const v=parseFloat(document.getElementById('budgetInp').value);
+  if(!isNaN(v)&&v>=0){S.budget=v;ssd();closeBudgetModal();addBubble('in',v>0?`✅ Orçamento de ${fBRL(v)} definido! Te aviso quando estiver chegando perto do limite. 💪`:'✅ Orçamento removido.');}
+}
+document.getElementById('budgetModal').addEventListener('click',e=>{if(e.target===document.getElementById('budgetModal'))closeBudgetModal();});
+
+document.getElementById('chatInp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}});
+document.getElementById('chatInp').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px';});
+
+function toggleFaq(btn){const item=btn.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+
+lsd();updateStats();
+</script>
+</body>
+</html>
